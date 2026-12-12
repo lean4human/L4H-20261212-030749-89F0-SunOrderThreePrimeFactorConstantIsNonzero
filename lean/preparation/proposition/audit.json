@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "This weight has modulus one and real part one half, so it lies in the region required for the starred asymptotic.",
+      "clause": "order-three-weight",
+      "conclusion": "The Lean complex quotient is the stated weight with the precise minus sign on the imaginary part.",
+      "definitions": "The negative of the exponential at angle two pi over three has real part one half and imaginary part minus square root of three over two.",
+      "dependencies": "Equation one dot two supplies the weight and equation one dot sixteen specializes it to order three.",
+      "hypotheses": "The trigonometric evaluation uses the positive square root of three and the standard imaginary unit of the complex field.",
+      "nonvacuity": "The definition determines an explicit complex number and adds no quantified choice or extra assumption.",
+      "quantifiers": "The order is fixed at three throughout. This defines a single complex weight shared by every summand and every Euler factor.",
+      "scope_and_credit": "Sun uses this parameter in both order-three expansions. The later use of the multiplicity count specifies the starred expansion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The factorization of one has empty support and gives count zero. Zero is outside the summation index set.",
+      "clause": "prime-factor-multiplicity",
+      "conclusion": "The exponent on the weight is the uppercase Omega of the paper and counts repeated prime factors.",
+      "definitions": "Summing the values of the finite prime factorization adds the exponent at each prime in its support.",
+      "dependencies": "The abstract defines the total prime factor count and equation one dot two uses it in the starred weight.",
+      "hypotheses": "The sum evaluates this arithmetic function at an index increased by one, which enforces positivity in its entire used domain.",
+      "nonvacuity": "One is a legitimate input, and a prime power with positive exponent contributes that full exponent to the count.",
+      "quantifiers": "For every positive integer in the finite sum, a natural number counts the total multiplicities of its prime factors.",
+      "scope_and_credit": "Sun distinguishes uppercase Omega from the distinct factor count used for the lowercase constant.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The prime two contributes an ordinary finite factor. The reciprocal denominator has modulus bounded away from zero over all primes.",
+      "clause": "main-term-coefficient",
+      "conclusion": "The Lean definition uses the product and gamma factor defining the starred leading coefficient in Theorem One dot Two.",
+      "definitions": "The prime subtype gives exactly the Euler factors. Dividing the product by gamma at one plus the weight gives the coefficient.",
+      "dependencies": "Theorem One dot Two defines the Euler product and the gamma factor. Theorem One dot Four uses this coefficient in the starred expansion.",
+      "hypotheses": "The fixed weight has modulus one, each prime is at least two, and gamma is evaluated at a point with positive real part.",
+      "nonvacuity": "The linear terms in the two prime factors cancel, leaving absolutely summable deviations of order inverse prime squared. This identifies the infinite product with the usual prime-ordered limit.",
+      "quantifiers": "The infinite product ranges over all positive prime numbers at the single complex weight of order three.",
+      "scope_and_credit": "The coefficient is Sun’s function at order three. Broadhurst’s simplification concerns the magnitude of the order-four leading coefficient.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The term at one is included and equals one. At an integer cutoff the final term is included, while at a noninteger cutoff the last included index is its floor.",
+      "clause": "starred-reciprocal-sum",
+      "conclusion": "The Lean finite sum has the exact reciprocal weights and integer exponents of the order-three starred prefix sum.",
+      "definitions": "The natural floor gives the number of included positive integers. Adding one to the indices of its range reindexes the desired interval.",
+      "dependencies": "Equation one dot two defines the arithmetic weight and Theorem One dot Four defines the starred reciprocal sum.",
+      "hypotheses": "The cutoff is real. Each complex denominator comes from a positive natural index, so division is defined at every summand.",
+      "nonvacuity": "The summation range has at least two entries at every admissible cutoff, including the lower endpoint.",
+      "quantifiers": "For each real cutoff at least two, the sum includes every positive integer up to and including the cutoff when it is integral.",
+      "scope_and_credit": "Sun’s starred reciprocal sum is the object here. The signed multiplicity sum in the last clause of Conjecture One dot One has different weights and no reciprocal denominator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the cutoff two the logarithm stays positive, and at the prime two the corresponding Euler-product base is one half.",
+      "clause": "positive-real-power",
+      "conclusion": "Both occurrences of complex power on these bases have the real-logarithm meaning specified in the manuscript.",
+      "definitions": "On the positive real axis, the principal complex logarithm is the real logarithm embedded in the complex numbers.",
+      "dependencies": "Theorem One dot Two gives the power in the Euler factor and equation one dot sixteen gives the power of the real logarithm.",
+      "hypotheses": "The prime bases are positive because each prime is at least two. The logarithm of an admissible cutoff is also positive.",
+      "nonvacuity": "Every cutoff on the tail from two and every prime in the product supplies a valid positive base.",
+      "quantifiers": "This branch convention applies to each positive real base in the displayed asymptotic and Euler product at the fixed weight.",
+      "scope_and_credit": "The convention specifies the powers in Sun’s coefficient and asymptotic and fixes the corresponding branch in Lean.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The domain below cutoff two is immaterial because the real at-top filter is eventually supported on cutoffs at least two.",
+      "clause": "real-residual-limit",
+      "conclusion": "The error tends to zero, so the unique complex limit of the residual equals the additive constant in equation one dot sixteen.",
+      "definitions": "The residual is the starred prefix sum minus the leading coefficient times the complex power of the real logarithm.",
+      "dependencies": "Theorem One dot Four gives the asymptotic. Its proof identifies the additive constant with Sun’s function at the chosen weight.",
+      "hypotheses": "The theorem’s asymptotic error is bounded by a constant times the inverse square root of the logarithm on a real tail.",
+      "nonvacuity": "Arbitrarily large real cutoffs form a nonempty tail filter, and the theorem supplies the existence of a complex limit.",
+      "quantifiers": "A single complex number is the limit along all real cutoffs tending to positive infinity.",
+      "scope_and_credit": "Sun proves existence of the additive constant in the starred expansion and discusses its possible value in the following remark.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero limit is incompatible with the required inequality, and the existence clause prevents any alternate witness.",
+      "clause": "nonvanishing-question",
+      "conclusion": "The frozen proposition states the positive nonvanishing assertion corresponding to the author’s tentative statement.",
+      "definitions": "The binding conjunction identifies the same complex number as both the limit and the object of the nonvanishing assertion.",
+      "dependencies": "Remark One dot Three supplies the claim and equation one dot sixteen identifies the constant of interest.",
+      "hypotheses": "The prior asymptotic supplies convergence on the real tail, and Hausdorff uniqueness pins down its limit.",
+      "nonvacuity": "The limit exists by the cited theorem, leaving the nonzero condition as the substantive question.",
+      "quantifiers": "The existential complex witness must be the unique limit of the fixed residual and must be unequal to zero.",
+      "scope_and_credit": "Sun is the proposer of this explicit subquestion on the uppercase order-three constant. The same remark separately addresses three other constants.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "56b6b34d59914ba157267920cf3cbfea16a03f2ef5e84d15ce0374e4105e66d8",
+  "repository": "lean4human/L4H-20261212-030749-89F0-SunOrderThreePrimeFactorConstantIsNonzero",
+  "reviewer_operation": "site-review-Of2rGSmHLc9judS0YGEdjwmp-fg5Wj6F0RjzDRGMI9c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete uppercase order-three subquestion follows from the first sentence of Remark One dot Three together with the definitions in Theorems One dot Two and One dot Four. The clauses cover the weight, prime multiplicity function, reciprocal sum, leading coefficient, power convention, real limiting process and nonzero conclusion. The stated error tends to zero and identifies the only possible limit with the paper’s additive constant. The surrounding assertions concern independently named constants or the order-four leading coefficient.",
+  "source_digest": "20455cfac78b2e44420a48e2182592c2c2b8bf690d570745b979d740fc978971",
+  "target_id": "proposition"
+}
