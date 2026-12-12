@@ -24,6 +24,30 @@
           "value": "确定按素因子重数赋权的三阶倒数和扣除主项后，余差是否趋于零。"
         }
       },
+      "review": {
+        "boundary_cases": "The index one gives weight one and is included. The floor handles both integer and noninteger cutoffs. Values below the lower cutoff do not affect the at-top limit.",
+        "correspondence": {
+          "conclusion": "The only eligible witness is the complex limit of the difference between the sum and its leading term. The author’s tentative assertion requires that witness to be nonzero.",
+          "correspondence": "The paper’s error term tends to zero, so the residual has the unique value given by the paper’s additive constant. Lean states existence of that limit and its nonvanishing in one proposition.",
+          "definitions": "The abstract and equation one dot two give the multiplicity convention and weight. Theorem One dot Two supplies the gamma-normalized Euler product, and Theorem One dot Four supplies the starred sum and additive constant.",
+          "hypotheses": "The order is fixed at three. All summation indices are positive integers, and the limit uses real cutoffs eventually at least two. The bases of the two complex powers are positive on the relevant domains.",
+          "reviewer": "site-review-Of2rGSmHLc9judS0YGEdjwmp-fg5Wj6F0RjzDRGMI9c",
+          "scope": "This is the uppercase order-three assertion in Sun’s own remark. The lowercase order-three and the two order-four constant assertions have their own explicit clauses in the same remark.",
+          "source_statement": "In author version thirteen, the first sentence of Remark One dot Three explicitly includes the uppercase order-three constant in the tentative assertion of nonvanishing."
+        },
+        "dependencies": "The source correspondence uses the abstract, equation one dot two, Theorems One dot Two and One dot Four, and Remark One dot Three. The target uses Mathlib definitions for factorization, powers, gamma, products and limits.",
+        "domains": "The cutoff is real and tends to positive infinity. The sum ranges over positive natural indices, the product ranges over primes, and the weight, coefficient and limit are complex.",
+        "evidence": {
+          "audit_sha256": "795f6788e14baeeaffe25a67e829c825e6292bbeada04282ba2a2cec735d6d13",
+          "owner_pull_request": 1,
+          "proposal_sha256": "56b6b34d59914ba157267920cf3cbfea16a03f2ef5e84d15ce0374e4105e66d8"
+        },
+        "nonvacuity": "The asymptotic supplies a unique complex limit on an unbounded real tail. Its value is fixed, so a nonzero witness cannot be selected independently.",
+        "preparer": "site-publication-7311a2d408c4af2a94c740882ac4e615caea4cf8",
+        "reviewer": "site-review-Of2rGSmHLc9judS0YGEdjwmp-fg5Wj6F0RjzDRGMI9c",
+        "source_sha256": "20455cfac78b2e44420a48e2182592c2c2b8bf690d570745b979d740fc978971",
+        "target_digest": "9ad7934e46d0db2a596034af3316d5d47e27d33a2fdd7f862b395cccfeb626af"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "7311a2d408c4af2a94c740882ac4e615caea4cf8",
         "sha256": "20455cfac78b2e44420a48e2182592c2c2b8bf690d570745b979d740fc978971"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9ad7934e46d0db2a596034af3316d5d47e27d33a2fdd7f862b395cccfeb626af"
     }
   }
