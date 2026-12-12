@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "z=-e^{2\\pi i/3}=\\frac{1-i\\sqrt{3}}{2},\\qquad",
+      "id": "order-three-weight",
+      "lean_fragment": "let z : ℂ := (1 - (↑(Real.sqrt 3) : ℂ) * Complex.I) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $n$, let $\\Omega(n)$ be the number of prime factors of $n$ counted with multiplicity.",
+      "id": "prime-factor-multiplicity",
+      "lean_fragment": "let omega : ℕ → ℕ := fun n =>\n    n.factorization.sum (fun _ multiplicity => multiplicity)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathcal{H}(z)=\n\\frac{1}{\\Gamma(1+z)}\\prod_{p\\ \\mathrm{prime}}\n\\left(1-\\frac{z}{p}\\right)^{-1}\\left(1-\\frac{1}{p}\\right)^z.",
+      "id": "main-term-coefficient",
+      "lean_fragment": "let h : ℂ :=\n    (tprod fun p : {p : ℕ // Nat.Prime p} =>\n      (1 - z / (p.val : ℂ))⁻¹ *\n        Complex.cpow (1 - 1 / (p.val : ℂ)) z) / Complex.Gamma (1 + z)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "V_3^*(x)=\\sum_{1\\le n\\le x}\\frac{z^{\\Omega(n)}}{n},",
+      "id": "starred-reciprocal-sum",
+      "lean_fragment": "(Finset.sum (Finset.range (Nat.floor x)) fun k =>\n      z ^ (omega (k + 1)) / ((k + 1 : ℕ) : ℂ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The cutoff $x$ is real with $x\\ge 2$. For a positive real base $a$, use $a^z=\\exp(z\\log a)$ with the real logarithm.",
+      "id": "positive-real-power",
+      "lean_fragment": "h * Complex.cpow (↑(Real.log x)) z",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "C_3=\\lim_{x\\to+\\infty}\\left(V_3^*(x)-\\mathcal{H}(z)(\\log x)^z\\right).",
+      "id": "real-residual-limit",
+      "lean_fragment": "∃ c : ℂ, Filter.Tendsto residual Filter.atTop (nhds c) ∧ c ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $C_3\\ne 0$?",
+      "id": "nonvanishing-question",
+      "lean_fragment": "∃ c : ℂ, Filter.Tendsto residual Filter.atTop (nhds c) ∧ c ≠ 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7311a2d408c4af2a94c740882ac4e615caea4cf8",
+  "reading": {
+    "en": {
+      "contribution": "Sun proves the asymptotic expansion and asks about the value of its additive constant. The frozen target expresses the nonvanishing question using the complex limit of the remainder along real cutoffs.",
+      "credit": "Zhi-Wei Sun introduced the starred expansion and suggested the nonvanishing of the order-three constant. The remark credits D. Broadhurst for a formula for the magnitude of the order-four leading coefficient.",
+      "motivation": "The order-three reciprocal sum uses a complex weight depending on the total number of prime factors. The question asks whether subtracting its leading term leaves a nonzero limiting offset.",
+      "statement": "For a positive integer $n$, let $\\Omega(n)$ be the number of prime factors of $n$ counted with multiplicity. Put\n\n$$\nz=-e^{2\\pi i/3}=\\frac{1-i\\sqrt{3}}{2},\\qquad\nV_3^*(x)=\\sum_{1\\le n\\le x}\\frac{z^{\\Omega(n)}}{n},\n$$\n$$\n\\mathcal{H}(z)=\n\\frac{1}{\\Gamma(1+z)}\\prod_{p\\ \\mathrm{prime}}\n\\left(1-\\frac{z}{p}\\right)^{-1}\\left(1-\\frac{1}{p}\\right)^z.\n$$\n\nTheorem 1.4, equation (1.16), gives the constant term $C_3$ as\n\n$$\nC_3=\\lim_{x\\to+\\infty}\\left(V_3^*(x)-\\mathcal{H}(z)(\\log x)^z\\right).\n$$\n\nIs $C_3\\ne 0$?",
+      "title": "Nonvanishing of Sun’s order-three constant for prime factors counted with multiplicity"
+    },
+    "zh": {
+      "contribution": "孙智伟证明了渐近展开并提出关于加法常数的判断。冻结命题用实数截点趋于正无穷时余差的复数极限表达该常数的非零性。",
+      "credit": "孙智伟给出了带星号的渐近展开，并提出三阶加法常数可能非零。原文同一备注将四阶主项系数模长的公式归功于布罗德赫斯特。",
+      "motivation": "三阶倒数和的复权取决于按重数计算的素因子个数。扣除渐近主项后，问题是余差是否趋于一个非零常数。",
+      "statement": "对正整数 $n$，令 $\\Omega(n)$ 为 $n$ 的素因子个数，按重数计。令\n\n$$\nz=-e^{2\\pi i/3}=\\frac{1-i\\sqrt{3}}{2},\\qquad\nV_3^*(x)=\\sum_{1\\le n\\le x}\\frac{z^{\\Omega(n)}}{n},\n$$\n$$\n\\mathcal{H}(z)=\n\\frac{1}{\\Gamma(1+z)}\\prod_{p\\ \\mathrm{prime}}\n\\left(1-\\frac{z}{p}\\right)^{-1}\\left(1-\\frac{1}{p}\\right)^z.\n$$\n\n定理 1.4 的式 (1.16) 给出常数项 $C_3$，即\n\n$$\nC_3=\\lim_{x\\to+\\infty}\\left(V_3^*(x)-\\mathcal{H}(z)(\\log x)^z\\right).\n$$\n\n是否有 $C_3\\ne 0$？",
+      "title": "孙智伟按重数计素因子求和的三阶常数是否非零"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-030749-89F0-SunOrderThreePrimeFactorConstantIsNonzero",
+  "review_scope": {
+    "boundary_cases": "The index one gives weight one and is included. The floor handles both integer and noninteger cutoffs. Values below the lower cutoff do not affect the at-top limit.",
+    "correspondence": {
+      "conclusion": "The only eligible witness is the complex limit of the difference between the sum and its leading term. The author’s tentative assertion requires that witness to be nonzero.",
+      "correspondence": "The paper’s error term tends to zero, so the residual has the unique value given by the paper’s additive constant. Lean states existence of that limit and its nonvanishing in one proposition.",
+      "definitions": "The abstract and equation one dot two give the multiplicity convention and weight. Theorem One dot Two supplies the gamma-normalized Euler product, and Theorem One dot Four supplies the starred sum and additive constant.",
+      "hypotheses": "The order is fixed at three. All summation indices are positive integers, and the limit uses real cutoffs eventually at least two. The bases of the two complex powers are positive on the relevant domains.",
+      "reviewer": "site-review-Of2rGSmHLc9judS0YGEdjwmp-fg5Wj6F0RjzDRGMI9c",
+      "scope": "This is the uppercase order-three assertion in Sun’s own remark. The lowercase order-three and the two order-four constant assertions have their own explicit clauses in the same remark.",
+      "source_statement": "In author version thirteen, the first sentence of Remark One dot Three explicitly includes the uppercase order-three constant in the tentative assertion of nonvanishing."
+    },
+    "dependencies": "The source correspondence uses the abstract, equation one dot two, Theorems One dot Two and One dot Four, and Remark One dot Three. The target uses Mathlib definitions for factorization, powers, gamma, products and limits.",
+    "domains": "The cutoff is real and tends to positive infinity. The sum ranges over positive natural indices, the product ranges over primes, and the weight, coefficient and limit are complex.",
+    "nonvacuity": "The asymptotic supplies a unique complex limit on an unbounded real tail. Its value is fixed, so a nonzero witness cannot be selected independently.",
+    "preparer": "site-publication-7311a2d408c4af2a94c740882ac4e615caea4cf8",
+    "reviewer": "site-review-Of2rGSmHLc9judS0YGEdjwmp-fg5Wj6F0RjzDRGMI9c",
+    "source_sha256": "20455cfac78b2e44420a48e2182592c2c2b8bf690d570745b979d740fc978971",
+    "target_digest": "9ad7934e46d0db2a596034af3316d5d47e27d33a2fdd7f862b395cccfeb626af"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Page six, Remark One dot Three, with the constant defined by the order-three starred expansion in Theorem One dot Four on page five.",
+    "path": "README.md",
+    "prior_credit": "Sun supplied the asymptotic expansion and suggested that the constant is nonzero. The same remark credits D. Broadhurst with the closed form for the magnitude of the leading coefficient in the order-four starred expansion.",
+    "revision": "7311a2d408c4af2a94c740882ac4e615caea4cf8",
+    "sha256": "20455cfac78b2e44420a48e2182592c2c2b8bf690d570745b979d740fc978971"
+  },
+  "source_digest": "20455cfac78b2e44420a48e2182592c2c2b8bf690d570745b979d740fc978971",
+  "sources": {
+    "README.md": {
+      "sha256": "20455cfac78b2e44420a48e2182592c2c2b8bf690d570745b979d740fc978971"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let z : ℂ := (1 - (↑(Real.sqrt 3) : ℂ) * Complex.I) / 2\n  let omega : ℕ → ℕ := fun n =>\n    n.factorization.sum (fun _ multiplicity => multiplicity)\n  let h : ℂ :=\n    (tprod fun p : {p : ℕ // Nat.Prime p} =>\n      (1 - z / (p.val : ℂ))⁻¹ *\n        Complex.cpow (1 - 1 / (p.val : ℂ)) z) / Complex.Gamma (1 + z)\n  let residual : ℝ → ℂ := fun x =>\n    (Finset.sum (Finset.range (Nat.floor x)) fun k =>\n      z ^ (omega (k + 1)) / ((k + 1 : ℕ) : ℂ)) -\n      h * Complex.cpow (↑(Real.log x)) z\n  ∃ c : ℂ, Filter.Tendsto residual Filter.atTop (nhds c) ∧ c ≠ 0\n",
+    "state": "preparing",
+    "target_digest": "9ad7934e46d0db2a596034af3316d5d47e27d33a2fdd7f862b395cccfeb626af"
+  },
+  "target_id": "proposition"
+}
